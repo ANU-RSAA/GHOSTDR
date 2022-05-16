@@ -12,7 +12,7 @@ import astrodata
 from gempy.utils import logutils
 from recipe_system.reduction.coreReduce import Reduce
 
-# from ..test import get_or_create_tmpdir
+#from ..test import get_or_create_tmpdir
 
 import ghostdr
 import ghost_instruments
@@ -27,78 +27,78 @@ class TestBundleClass(object):
     file_types_required = {
         'red': {
             'high': {
-                'arcBefore': 1,
+                'arcBefore': 0,
                 'arcAfter': 1,
-                'flat': 3,
+                'flat': 0,
                 'obj95_0.5': 1,
-                'obj95_1.0': 1,
+                'obj95_1.0': 0,
                 'sky': 1,
-                'standard': 3,
+                'standard': 0,
             },
             'std': {
-                'arcBefore': 1,
-                'arcAfter': 1,
-                'flat': 3,
-                'obj95_0.5': 1,
-                'obj95_1.0': 1,
-                'sky': 1,
-                'standard': 3,
+                'arcBefore': 0,
+                'arcAfter': 0,
+                'flat': 1,
+                'obj95_0.5': 0,
+                'obj95_1.0': 0,
+                'sky': 0,
+                'standard': 0,
             },
         },
         'blue': {
             'high': {
-                'arcBefore': 1,
+                'arcBefore': 0,
                 'arcAfter': 1,
-                'flat': 3,
+                'flat': 0,
                 'obj95_0.5': 1,
-                'obj95_1.0': 1,
+                'obj95_1.0': 0,
                 'sky': 1,
-                'standard': 3,
+                'standard': 0,
             },
             'std': {
-                'arcBefore': 1,
-                'arcAfter': 1,
-                'flat': 3,
-                'obj95_0.5': 1,
-                'obj95_1.0': 1,
-                'sky': 1,
-                'standard': 3,
+                'arcBefore': 0,
+                'arcAfter': 0,
+                'flat': 1,
+                'obj95_0.5': 0,
+                'obj95_1.0': 0,
+                'sky': 0,
+                'standard': 0,
             },
         },
         'slit': {
             'high': {
-                'arcBefore': 1,
+                'arcBefore': 0,
                 'arcAfter': 1,
-                'flat': 3,
+                'flat': 0,
                 'obj95_0.5': 1,
-                'obj95_1.0': 1,
+                'obj95_1.0': 0,
                 'sky': 1,
-                'standard': 3,
+                'standard': 0,
             },
             'std': {
-                'arcBefore': 1,
-                'arcAfter': 1,
-                'flat': 3,
-                'obj95_0.5': 1,
-                'obj95_1.0': 1,
-                'sky': 1,
-                'standard': 3,
+                'arcBefore': 0,
+                'arcAfter': 0,
+                'flat': 1,
+                'obj95_0.5': 0,
+                'obj95_1.0': 0,
+                'sky': 0,
+                'standard': 0,
             },
         },
     }
 
     cal_types_required = {
         'red': {
-            'bias': 3,
-            'dark': 3,
+            'bias': 1,
+            'dark': 2,
         },
         'blue': {
-            'bias': 3,
-            'dark': 3,
+            'bias': 1,
+            'dark': 2,
         },
         'slit': {
-            'bias': 3,
-            'dark': 3,
+            'bias': 1,
+            'dark': 2,
         },
     }
 
