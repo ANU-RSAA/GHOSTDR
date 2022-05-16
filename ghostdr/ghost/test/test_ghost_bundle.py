@@ -4,10 +4,10 @@ Unit tests for :any:`ghostdr.ghost.primitives_ghost_bundle`.
 
 This is a suite of tests to be run with pytest.
 """
-import pytest
 import os
 import shutil
 import glob
+import pytest
 import numpy as np
 import astrodata
 import gemini_instruments
@@ -47,13 +47,19 @@ class TestGhostBundle:
         print(tmpsubdir)
 
         # Create the AstroData object
-        phu = fits.PrimaryHDU()
-        hdus = []
+        header = fits.Header()
+        header['GEMPRGID'] = 'GS-2016B-Q-20'
+        header['OBSID'] = 'GS-2016B-Q-20-8'
+        header['DATALAB'] = 'GS-2016B-Q-20-8-001'
+        header['DATE-OBS'] = '2016-11-20'
+        header['INSTRUME'] = 'GHOST'
+        phu = fits.PrimaryHDU(header = header)
+        hdus = fits.HDUList()
         for key, value in BUNDLE_STRUCTURE.items():
             for i in range(value):
                 hdu = fits.ImageHDU(data=np.zeros((10, 10, )), name='SCI')
                 hdu.header.set('CAMERA', key[0])
-                hdu.header.set('CCDNAME', key[1])  # Sends keyword to split files
+                hdu.header.set('CCDNAME', key[1])
                 hdu.header.set('EXPID', key[1])
                 hdu.header.set('CCDSUM', '1 1')
                 hdus.append(hdu)
@@ -113,5 +119,3 @@ class TestGhostBundle:
             ad = astrodata.open(o)
             assert len(ad) == BUNDLE_STRUCTURE[(ad[0].hdr.get('CAMERA'),
                                                 ad[0].hdr.get('CCDNAME'))]
-
-

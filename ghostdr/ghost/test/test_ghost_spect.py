@@ -5,35 +5,28 @@ Unit tests for :any:`ghostdr.ghost.primitives_ghost_spect`.
 This is a suite of tests to be run with pytest.
 """
 from __future__ import division
-
 import os
-import numpy as np
-import astrodata
-import gemini_instruments
-from gempy.utils import logutils
-from six.moves import range
-
-# from geminidr.core.test import ad_compare
-
-TESTDATAPATH = os.getenv('GEMPYTHON_TESTDATA', '.')
-logfilename = 'test_standardize.log'
-
-import pytest
-import ghost_instruments
-import astrodata
-from astropy.io import fits
-from astropy import units as u
-import numpy as np
 import copy
 import random
 import datetime
 import itertools
-import os
 import glob
 import shutil
+import pytest
+# from gempy.utils import logutils
+from six.moves import range
+# import gemini_instruments
+import astrodata
+import numpy as np
+from astropy.io import fits
+from astropy import units as u
+# import ghost_instruments
+# from geminidr.core.test import ad_compare
 
 from ghostdr.ghost.primitives_ghost_spect import GHOSTSpect
 
+TESTDATAPATH = os.getenv('GEMPYTHON_TESTDATA', '.')
+logfilename = 'test_standardize.log'
 
 class TestGhost:
     """
@@ -45,6 +38,9 @@ class TestGhost:
 
     @staticmethod
     def generate_minimum_file():
+        """
+        Generate minimum files
+        """
         rawfilename = 'test_data.fits'
 
         # Create the AstroData object
@@ -287,7 +283,9 @@ class TestGhost:
         dark.filename = 'dark.fits'
 
         # 'Re-bin' the data file
-        ad[0].data = np.ones((int(1024 / ybin), int(1024 / xbin), ), dtype=np.float64)
+        ad[0].data = np.ones((int(1024 / ybin),
+                              int(1024 / xbin),),
+                              dtype=np.float64)
         ad[0].hdr.set('CCDSUM', '{} {}'.format(xbin, ybin, ))
 
         gs = GHOSTSpect([])
@@ -341,6 +339,9 @@ class TestGhost:
             pass
 
     def test_darkCorrect(self, tmpdir):
+        """
+        TODO: Add docstring
+        """
         tmpsubdir = tmpdir.mkdir('ghost_darkcorr')
         os.chdir(os.path.join(tmpsubdir.dirname, tmpsubdir.basename))
 

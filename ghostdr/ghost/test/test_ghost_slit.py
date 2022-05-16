@@ -7,21 +7,20 @@ This is a suite of tests to be run with pytest.
 import os
 import shutil
 import glob
+import datetime
+import random
 import numpy as np
 import astrodata
 import gemini_instruments
 from gempy.utils import logutils
 import pytest
 from astropy.io import fits
-import datetime
-import random
-
 # from geminidr.core.test import ad_compare
-from ghostdr.ghost.primitives_ghost_slit import GHOSTSlit, _mad, _total_obj_flux
 from six.moves import range
+from ghostdr.ghost.primitives_ghost_slit import GHOSTSlit, _mad, _total_obj_flux
 
 TESTDATAPATH = os.getenv('GEMPYTHON_TESTDATA', '.')
-logfilename = 'test_ghost_slit.log'
+LOGFILENAME = 'test_ghost_slit.log'
 
 SLIT_CAMERA_SIZE = (160, 160,)
 NO_SLITS = 10
@@ -70,8 +69,8 @@ class TestGhostSlit:
                                        )).strftime(STRFTIME))
             hdu.header.set('EXPUTST', (SLIT_UT_START +
                                        datetime.timedelta(
-                                           seconds=((
-                                                                i * 0.2) + 1) * EXPTIME_SLITS
+                                           seconds=((i * 0.2) + 1)
+                                           * EXPTIME_SLITS
                                        )).strftime(STRFTIME))
             hdu.header.set('GAIN', 1.0)
             hdu.header.set('RDNOISE', 8.0)
@@ -203,11 +202,9 @@ class TestGhostSlit:
         test_array = [1., 1., 3., 5., 5.]
         test_array_mad = 2.
         assert abs(_mad(test_array) -
-                   test_array_mad) < 1e-5, 'MAD computation failed ' \
-                                           '(expected: {}, ' \
-                                           'computed: {})'.format(
-            test_array_mad, _mad(test_array),
-        )
+                   test_array_mad) < 1e-5, f'MAD computation failed ' \
+                                           '(expected: {test_array_mad}, ' \
+                                           'computed: {_mad(test_array)})'
 
     def test__mad_cols(self):
         """
@@ -227,12 +224,10 @@ class TestGhostSlit:
                         test_array_mad_cols[i]) < 1e-5
                     for i in
                     range(len(test_array_mad_cols))]) == \
-               len(test_array_mad_cols), 'MAD computation failed ' \
+               len(test_array_mad_cols), f'MAD computation failed ' \
                                          '(axis 0) ' \
-                                         '(expected: {}, ' \
-                                         'computed: {})'.format(
-            test_array_mad_cols, _mad(test_array, axis=0),
-        )
+                                         '(expected: {test_array_mad_cols}, ' \
+                                         'computed: {_mad(test_array, axis=0)})'
 
     def test__mad_rows(self):
         """
