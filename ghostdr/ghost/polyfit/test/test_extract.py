@@ -1,14 +1,16 @@
+# pytest suite
+"""
+Unit tests for polyfit.extract
+"""
 from __future__ import division, print_function
 import pytest
-import ghostdr.ghost.polyfit as polyfit
-import astropy.io.fits as pyfits
-import pdb
 import numpy as np
 import os
 import astrodata as ad
 import itertools
-
-# Test suite for polyfit.extract
+from ghostdr.ghost import polyfit
+#import astropy.io.fits as pyfits
+#import pdb
 from ghostdr.ghost.polyfit import extract, ghost, slitview
 
 TEST_DATA_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)),
@@ -31,6 +33,7 @@ def test_subtract_scattered_light():
 
 
 def idfn(fixture_value):
+    """TODO: Add docstring"""
     return ','.join([str(_) for _ in fixture_value])
 
 
@@ -47,6 +50,7 @@ class TestExtractor(object):
         [1, 2, 4, 8, ],     # y binning
     ])), ids=idfn, scope='class')
     def make_extractor(self, request):
+        """TODO: Add docstring"""
         # The Extractor class needs a lot of the work of GhostArm and
         # SlitView to have already been done before we can even call it
         # This also requires some 'real' (simulated) data, rather than
@@ -142,12 +146,15 @@ class TestExtractor(object):
 
     @pytest.mark.skip(reason='Requires complete data and known result')
     def test_extractor_one_d_extract(self, make_extractor):
+        """TODO: Add docstring"""
         pass
 
     @pytest.mark.skip(reason="Requires complete data and known result")
     def test_extractor_two_d_extract(self, make_extractor):
+        """TODO: Add doctstring"""
         pass
 
     @pytest.mark.skip(reason="Requires one_d_extract-ed data")
     def test_extractor_find_lines(self, make_extractor):
+        """TODO: Add docstring"""
         pass
