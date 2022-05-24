@@ -59,7 +59,7 @@ def get_or_create_tmpdir(tmpdir_factory):
         os.chdir(os.path.join(tmpsubdir.dirname, tmpsubdir.basename))
 
     # Bring the test data in
-    rawfilename = '*MEF.fits'
+    rawfilename = '*.fits'
     rawfiles = glob.glob(os.path.join(
         os.path.dirname(os.path.abspath(__file__)),
         'testdata',
