@@ -1,11 +1,15 @@
+# pytest suite
+"""
+Unit tests for polyfit.ghost
+"""
 from __future__ import division, print_function
-import pytest
-import ghostdr.ghost.polyfit as polyfit
 import astropy.io.fits as pyfits
 import pdb
 import numpy as np
 import os
 import itertools
+import pytest
+from ghostdr.ghost import polyfit
 
 # Assert if all the correct attributes of the ghost class needed are there
 
