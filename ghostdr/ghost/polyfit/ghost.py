@@ -27,8 +27,8 @@ from __future__ import division, print_function
 import numpy as np
 from .polyspect import Polyspect
 
-GHOST_BLUE_SZX = 4112 # 4096 # 
-GHOST_BLUE_SZY = 4096 # 4112 # 
+GHOST_BLUE_SZX = 4112 # 4096
+GHOST_BLUE_SZY = 4096 # 4112
 GHOST_RED_SZX = 6160
 GHOST_RED_SZY = 6144
 
@@ -78,7 +78,7 @@ class GhostArm(Polyspect):
         | ``lenslet_high_size`` and    | Unused                                |
         | ``lenslet_std_size``         |                                       |
         +------------------------------+---------------------------------------+
-        
+
         Attributes
         ----------
         arm: str
@@ -110,7 +110,8 @@ class GhostArm(Polyspect):
         elif arm == 'blue':
             Polyspect.__init__(self, m_ref=80,
                                szx=GHOST_BLUE_SZX, szy=GHOST_BLUE_SZY,
-                               m_min=63, m_max=95, transpose=True) #was 63 and 95, or 62 and 92 for shifted NRC data.
+                               m_min=63, m_max=95, transpose=True) 
+                               #was 63 and 95, or 62 and 92 for shifted NRC data.
         else:
             print("Unknown spectrograph arm!")
             raise UserWarning
@@ -159,7 +160,7 @@ class GhostArm(Polyspect):
         Parameters
         ----------
         data: :obj:`numpy.ndarray`
-            The (unbinned) data to be binned
+                   The (unbinned) data to be binned
         
         Raises
         ------
@@ -212,8 +213,8 @@ class GhostArm(Polyspect):
         a different slit magnification corresponding to each order stored in the
         list orders.
 
-        For each of these orders, a convolution is done in 2D by interpolating 
-        the magnified slit profile with the slit coordinates, normalising it and 
+        For each of these orders, a convolution is done in 2D by interpolating
+        the magnified slit profile with the slit coordinates, normalising it and
         inverse Fourier transforming the product between the flat transform and the 
         shifted slit profile::
 
@@ -307,7 +308,7 @@ class GhostArm(Polyspect):
 
         # Fourier transform the flat for convolution
         im_fft = np.fft.rfft(flat, axis=0)
-
+        
         # Create a x baseline for convolution 
         xbase = flat.shape[0]
         profilex = np.arange(xbase) - xbase // 2
