@@ -26,7 +26,7 @@ from astropy import units as u
 from ghostdr.ghost.primitives_ghost_spect import GHOSTSpect
 
 TESTDATAPATH = os.getenv('GEMPYTHON_TESTDATA', '.')
-logfilename = 'test_standardize.log'
+LOGFILENAME = 'test_standardize.log'
 
 class TestGhost:
     """
@@ -61,7 +61,7 @@ class TestGhost:
 
     @pytest.mark.skip(reason='Requires calibrators & polyfit-ing - do '
                              'in all-up testing')
-    def test_addWavelengthSolution(self, data_addWavelengthSolution):
+    def testAddWavelengthSolution(self, dataAddWavelengthSolution):
         """
         Checks to make:
 
@@ -72,7 +72,7 @@ class TestGhost:
         pass
 
     @pytest.fixture(scope='class')
-    def data_applyFlatBPM(self, tmpdir_factory):
+    def dataApplyFlatBPM(self, tmpdir_factory):
         """
         Apply the flat BPM to a minimal test data file.
 
@@ -111,7 +111,7 @@ class TestGhost:
         except OSError:
             pass
 
-    def test_applyFlatBPM(self, data_applyFlatBPM):
+    def testApplyFlatBPM(self, dataApplyFlatBPM):
         """
         Checks to make:
 
@@ -120,7 +120,7 @@ class TestGhost:
           of combining and checking)
         - Check before & after data shape
         """
-        ad, flat_ad, tmpsubdir = data_applyFlatBPM
+        ad, flat_ad, tmpsubdir = dataApplyFlatBPM
         os.chdir(os.path.join(tmpsubdir.dirname, tmpsubdir.basename))
 
         gs = GHOSTSpect([ad, ])
@@ -165,7 +165,7 @@ class TestGhost:
                                                 "output file"
 
     @pytest.fixture(scope='class')
-    def data_barycentricCorrect(self, tmpdir_factory):
+    def dataBarycentricCorrect(self, tmpdir_factory):
         """
         Create data for the barycentric correction test.
 
@@ -180,7 +180,7 @@ class TestGhost:
         ad[0].WAVL = np.random.rand(*ad[0].data.shape)
         return ad, copy.deepcopy(ad[0].WAVL), tmpsubdir
 
-    def test_barycentricCorrect(self, data_barycentricCorrect):
+    def testBarycentricCorrect(self, dataBarycentricCorrect):
         """
         Checks to make:
 
@@ -190,7 +190,7 @@ class TestGhost:
         Testing of the helper _compute_barycentric_correction is done
         separately.
         """
-        ad, orig_wavl, tmpsubdir = data_barycentricCorrect
+        ad, orig_wavl, tmpsubdir = dataBarycentricCorrect
         os.chdir(os.path.join(tmpsubdir.dirname, tmpsubdir.basename))
         orig_ad = copy.deepcopy(ad)
 
@@ -213,7 +213,7 @@ class TestGhost:
                                                       "timestamp-mark the " \
                                                       "output file"
 
-    def test_clipSigmaBPM(self, tmpdir):
+    def testClipSigmaBPM(self, tmpdir):
         """
         Checks to make:
 
@@ -264,7 +264,7 @@ class TestGhost:
                                  [1, 2, 4, 8, ],  # y binning
                              ]))
                              )
-    def test_darkCorrect_rebin(self, xbin, ybin, tmpdir):
+    def testDarkCorrectRebin(self, xbin, ybin, tmpdir):
         """
         Checks to make:
 
@@ -306,7 +306,7 @@ class TestGhost:
         except OSError:
             pass
 
-    def test_darkCorrect_errors(self, tmpdir):
+    def testDarkCorrectErrors(self, tmpdir):
         tmpsubdir = tmpdir.mkdir('ghost_dcerrors')
         os.chdir(os.path.join(tmpsubdir.dirname, tmpsubdir.basename))
 
@@ -338,7 +338,7 @@ class TestGhost:
         except OSError:
             pass
 
-    def test_darkCorrect(self, tmpdir):
+    def testDarkCorrect(self, tmpdir):
         """
         TODO: Add docstring
         """
@@ -378,7 +378,7 @@ class TestGhost:
 
     @pytest.mark.skip(reason='Requires calibrators & polyfit-ing - save for '
                              'all-up testing')
-    def test_extractProfile(self):
+    def testExtractProfile(self):
         """
         Checks to make
 
@@ -389,7 +389,7 @@ class TestGhost:
         """
         pass
 
-    def test_interpolateAndCombine(self, tmpdir):
+    def testInterpolateAndCombine(self, tmpdir):
         """
         Checks to make:
 
@@ -427,7 +427,7 @@ class TestGhost:
 
     @pytest.mark.skip(reason='Requires calibrators & polyfit-ing - save for '
                              'all-up testing')
-    def test_findApertures(self):
+    def testFindApertures(self):
         """
         Checks to make:
 
@@ -439,7 +439,7 @@ class TestGhost:
 
     @pytest.mark.skip(reason='Requires calibrators & polyfit-ing - save for '
                              'all-up testing')
-    def test_fitWavelength(self):
+    def testFitWavelength(self):
         """
         Checks to make:
 
@@ -453,7 +453,7 @@ class TestGhost:
 
     @pytest.mark.skip(reason='Requires calibrators & polyfit-ing - save for '
                              'all-up testing')
-    def test_flatCorrect(self):
+    def testFlatCorrect(self):
         """
         Checks to make:
 
@@ -467,7 +467,7 @@ class TestGhost:
         pass
 
     @pytest.mark.skip(reason='Needs a full reduction sequence to test')
-    def test_formatOutput(self):
+    def testFormatOutput(self):
         """
         Checks to make:
 
@@ -477,13 +477,13 @@ class TestGhost:
         pass
 
     @pytest.mark.skip(reason='Deprecated.')
-    def test_rejectCosmicRays(self):
+    def testRejectCosmicRays(self):
         """
         DEPRECATED: No testing required
         """
         pass
 
-    def test_responseCorrect(self, tmpdir):
+    def testResponseCorrect(self, tmpdir):
         """
         Checks to make:
 
@@ -514,7 +514,7 @@ class TestGhost:
         except OSError:
             pass
 
-    def test_standardizeStructure(self, tmpdir):
+    def testStandardizeStructure(self, tmpdir):
         """
         Checks to make:
 
@@ -547,7 +547,7 @@ class TestGhost:
 
     @pytest.mark.skip(reason='All-up testing required - needs full DATASEC, '
                              'CCDSEC, AMPSIZE, CCDSIZE etc. calculations')
-    def test_tileArrays(self):
+    def testTileArrays(self):
         """
         Checks to make:
 
