@@ -38,12 +38,12 @@ class TestSlitBias(object):
         # Find all the relevant files
         rawfiles = glob.glob(os.path.join(tmpsubdir.dirname, tmpsubdir.basename,
                                           rawfilename))
-
+        assert len(rawfiles) > 0, "No files for do_slit_bias -i look in %s" % tmpsubdir.dirname
         # Do the master bias generation
         reduce = Reduce()
         reduce.drpkg = 'ghostdr'
         reduce.files = rawfiles
-        reduce.mode = ['test', ]
+        reduce.mode = 'test'
         reduce.recipename = 'recipeSlitBiasTest'
         reduce.logfile = os.path.join(tmpsubdir.dirname, tmpsubdir.basename,
                                       'reduce_slitbias.log')
