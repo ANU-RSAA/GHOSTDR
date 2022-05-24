@@ -1,15 +1,13 @@
 """
 Perform a series of regression tests across GHOST-specific AstroData tags.
 """
-
+import os
 import pytest
 import astrodata
+from lut_tags import fixture_data as tags_fixture_data
 import ghost_instruments
-import os
 
 THIS_DIR = os.path.dirname(__file__)
-
-from lut_tags import fixture_data as tags_fixture_data
 
 # ---
 # REGRESSION TESTING
@@ -38,7 +36,7 @@ class FixtureIterator(object):
 
     def __iter__(self):
         for key in sorted(self._data.keys()):
-            (instr, filename) = key
+            (_, filename) = key
             # ad = astrodata.open(os.path.join(THIS_DIR,
             #                                  'test_data', instr, filename
             #                                  ))
