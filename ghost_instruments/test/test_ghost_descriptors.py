@@ -2,16 +2,14 @@
 Perform a series of regression tests across GHOST-specific AstroData
 descriptors.
 """
-
+from lut_descriptors import fixture_data as descriptors_fixture_data
+import os
 import pytest
 import astrodata
 import gemini_instruments
 import ghost_instruments
-import os
 
 THIS_DIR = os.path.dirname(__file__)
-
-from lut_descriptors import fixture_data as descriptors_fixture_data
 
 # ---
 # REGRESSION TESTING
