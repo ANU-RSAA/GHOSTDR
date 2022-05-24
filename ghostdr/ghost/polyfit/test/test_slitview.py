@@ -1,17 +1,20 @@
+# pytest suite
+"""
+Unit test for the polyfit.slitview object, particularly the SlitView object
+"""
 from __future__ import division, print_function
-import pytest
-import ghostdr.ghost.polyfit as polyfit
-import astropy.io.fits as pyfits
 import pdb
-import numpy as np
 import itertools
-
-# Testing of the polyfit.slitview object, particularly the SlitView object
+import pytest
+import astropy.io.fits as pyfits
+import numpy as np
+from ghostdr.ghost import polyfit
 
 class TestSlitView():
     @pytest.fixture(scope='class',
                     params=['std', 'high'])
     def get_slitview_obj(self, request):
+        """Geting siltview objects"""
         data_arr = np.ones((160, 160))
         flat_arr = np.zeros((160, 160))
         sv = polyfit.slitview.SlitView(data_arr, flat_arr, mode=request.param)
