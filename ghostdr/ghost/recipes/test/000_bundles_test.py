@@ -27,9 +27,9 @@ class TestBundleClass(object):
     file_types_required = {
         'red': {
             'high': {
-                'arcBefore': 0,
+                'arcBefore': 1,
                 'arcAfter': 1,
-                'flat': 0,
+                'flat': 1,
                 'obj95_0.5': 1,
                 'obj95_1.0': 0,
                 'sky': 1,
@@ -60,28 +60,28 @@ class TestBundleClass(object):
                 'arcAfter': 0,
                 'flat': 1,
                 'obj95_0.5': 0,
-                'obj95_1.0': 0,
-                'sky': 0,
+                'obj95_1.0': 1,
+                'sky': 1,
                 'standard': 0,
             },
         },
         'slit': {
             'high': {
-                'arcBefore': 0,
+                'arcBefore': 1,
                 'arcAfter': 1,
                 'flat': 0,
                 'obj95_0.5': 1,
-                'obj95_1.0': 0,
+                'obj95_1.0': 1,
                 'sky': 1,
                 'standard': 0,
             },
             'std': {
                 'arcBefore': 0,
                 'arcAfter': 0,
-                'flat': 1,
-                'obj95_0.5': 0,
+                'flat': 2,
+                'obj95_0.5': 1,
                 'obj95_1.0': 0,
-                'sky': 0,
+                'sky': 1,
                 'standard': 0,
             },
         },
@@ -93,12 +93,12 @@ class TestBundleClass(object):
             'dark': 2,
         },
         'blue': {
-            'bias': 1,
-            'dark': 2,
+            'bias': 2,
+            'dark': 3,
         },
         'slit': {
-            'bias': 1,
-            'dark': 2,
+            'bias': 2,
+            'dark': 3,
         },
     }
 
