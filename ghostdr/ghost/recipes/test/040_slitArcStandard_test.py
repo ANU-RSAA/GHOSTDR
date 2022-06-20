@@ -61,7 +61,7 @@ class TestSlitArc(object):
         # Do the master bias generation
         reduce = Reduce()
         reduce.drpkg = 'ghostdr'
-        reduce.mode = ['test', ]
+        reduce.mode = 'test'
         reduce.recipename = 'recipeSlitArcTest' if slit_type == 'arc' \
             else 'recipeSlitTest'
         # Make sure refresh is used for all primitives
@@ -79,7 +79,7 @@ class TestSlitArc(object):
             'processed_slitflat': glob.glob(os.path.join(
                 'calibrations',
                 'processed_slitflat',
-                '*{}*slit*slitflat*.fits'.format(res, )))[0]
+                '*flat*slit*.fits'))[0]
         }
         reduce.logfile = os.path.join(tmpsubdir.dirname, tmpsubdir.basename,
                                       'reduce_slit{}.log'.format(slit_type))
@@ -104,10 +104,10 @@ class TestSlitArc(object):
             corrfiles.append(corrfile)
 
         # Return filenames of raw, subtracted files
-        yield filenames, corrfiles, calibs
+        yield filenames, corrfiles , calibs
 
         # import pdb; pdb.set_trace()
-
+        corrfilename = '*' + reduce.suffix + '.fits'
         # Execute teardown code
         for _ in glob.glob(os.path.join(
                 os.getcwd(),
