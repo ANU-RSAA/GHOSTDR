@@ -72,7 +72,7 @@ class TestSlitObj(object):
         # Do the master bias generation
         reduce = Reduce()
         reduce.drpkg = 'ghostdr'
-        reduce.mode = ['test', ]
+        reduce.mode = 'test'
         reduce.recipename = 'recipeSlitTest'
         # Make sure refresh is used for all primitives
         reduce.upars = ['refresh=True', ]
@@ -89,7 +89,7 @@ class TestSlitObj(object):
             'processed_slitflat': glob.glob(os.path.join(
                 'calibrations',
                 'processed_slitflat',
-                '*{}*slit*slitflat*.fits'.format(res, )))[0]
+                '*slit*flat*.fits'))[0]
         }
         reduce.logmode = 'standard'
         reduce.suffix = '_{}_{}_testSlit'.format(res, slit_type)
@@ -98,7 +98,7 @@ class TestSlitObj(object):
         for filename in filenames:
             reduce.files = [filename, ]
             reduce.logfile = os.path.join(tmpsubdir.dirname, tmpsubdir.basename,
-                                          'reduce_slit_{}.log'.format(
+                                          'reduce_slit{}.log'.format(
                                               filename))
             logutils.config(file_name=reduce.logfile, mode=reduce.logmode)
             reduce.ucals = normalize_ucals(reduce.files, [
@@ -119,7 +119,7 @@ class TestSlitObj(object):
         yield filenames, corrfiles, calibs
 
         # import pdb; pdb.set_trace()
-
+        corrfilename = '*' + reduce.suffix + '.fits'
         # Execute teardown code
         for _ in glob.glob(os.path.join(
                 os.getcwd(),
