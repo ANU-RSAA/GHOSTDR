@@ -37,7 +37,7 @@ class TestSlitFlat(object):
 
         # import pdb; pdb.set_trace()
 
-        rawfilename = 'flat*{}*slit*.fits'.format(request.param)
+        rawfilename = 'flat*slit*.fits'
         # Copy the raw data file into here
         tmpsubdir, cal_service = get_or_create_tmpdir
         # Find all the relevant files
@@ -48,7 +48,7 @@ class TestSlitFlat(object):
         reduce = Reduce()
         reduce.drpkg = 'ghostdr'
         reduce.files = rawfiles
-        reduce.mode = ['test', ]
+        reduce.mode = 'test'
         reduce.recipename = 'recipeSlitFlatTest'
         # Make sure refresh is used for all primitives
         reduce.upars = ['refresh=True', ]
@@ -168,7 +168,7 @@ class TestSlitFlat(object):
         # Use one of the 'dark slit' files to try and retrieve the slit bias
         reduce.files = glob.glob(os.path.join(os.getcwd(),
                                               'arc95_*_slit.fits'))
-        reduce.mode = ['test', ]
+        reduce.mode = 'test'
         reduce.recipename = 'recipeRetrieveSlitFlatTest'
         # reduce.mode = ['sq', ]
         reduce.logfile = os.path.join(os.getcwd(),
