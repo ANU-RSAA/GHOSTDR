@@ -55,7 +55,7 @@ class TestMasterFlat(object):
         reduce = Reduce()
         reduce.drpkg = 'ghostdr'
         reduce.files = rawfiles
-        reduce.mode = ['test', ]
+        reduce.mode = 'test'
         reduce.recipename = 'recipeFlatCreateMaster'
         # reduce.mode = ['sq', ]
         # reduce.recipename = 'makeProcessedBias'
@@ -78,7 +78,7 @@ class TestMasterFlat(object):
             'processed_slitflat': glob.glob(os.path.join(
                 'calibrations',
                 'processed_slitflat',
-                'flat*{}*slitflat*.fits'.format(res)))[0],
+                '*flat*slit*.fits'))[0]
         }
         reduce.ucals = normalize_ucals(reduce.files, [
             '{}:{}'.format(k, v) for k, v in calibs.items()
