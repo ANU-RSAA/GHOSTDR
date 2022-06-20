@@ -50,7 +50,7 @@ class TestMasterBias(object):
         reduce = Reduce()
         reduce.drpkg = 'ghostdr'
         reduce.files = rawfiles
-        reduce.mode = ['test', ]
+        reduce.mode = 'test'
         reduce.recipename = 'recipeBiasCreateMaster'
         reduce.upars = ['refresh=True', ]
         # reduce.mode = ['sq', ]
