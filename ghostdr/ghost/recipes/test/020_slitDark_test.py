@@ -44,10 +44,10 @@ class TestSlitBias(object):
         reduce = Reduce()
         reduce.drpkg = 'ghostdr'
         reduce.files = rawfiles
-        reduce.mode = ['test', ]
+        reduce.mode = 'test'
         reduce.recipename = 'recipeSlitDarkTest'
         # Make sure refresh is used for all primitives
-        reduce.upars = ['refresh=True', ]
+        reduce.upars = 'refresh=True'
         # FIXME cal_service will hopefully find the calibration itself later
         calibs = {
             'processed_bias': glob.glob(os.path.join(
