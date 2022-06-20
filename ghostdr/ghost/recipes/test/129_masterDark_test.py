@@ -51,7 +51,7 @@ class TestMasterDark(object):
         reduce = Reduce()
         reduce.drpkg = 'ghostdr'
         reduce.files = rawfiles
-        reduce.mode = ['test', ]
+        reduce.mode = 'test'
         reduce.recipename = 'recipeDarkCreateMaster'
         # reduce.mode = ['sq', ]
         # reduce.recipename = 'makeProcessedBias'
